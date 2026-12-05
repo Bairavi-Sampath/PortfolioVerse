@@ -12,6 +12,7 @@ import { Research } from './components/Research';
 import { ResumeSection } from './components/ResumeSection';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Skills } from './components/Skills';
+import { VoiceAssistant } from './components/VoiceAssistant/VoiceAssistant';
 import { NAV_ITEMS } from './data/portfolioData';
 
 export default function App() {
@@ -70,6 +71,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <VoiceAssistant />
       </div>
     </MotionConfig>
   );
