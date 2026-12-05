@@ -10,6 +10,7 @@ import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Research } from './components/Research';
 import { ResumeSection } from './components/ResumeSection';
+import { ScrollProgress } from './components/ScrollProgress';
 import { Skills } from './components/Skills';
 import { NAV_ITEMS } from './data/portfolioData';
 
@@ -45,6 +46,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <ScrollProgress />
       <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <a
           href="#main-content"

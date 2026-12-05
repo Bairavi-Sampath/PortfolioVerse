@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { NAV_ITEMS } from '../data/portfolioData';
+import { ANIMATION_DURATION, ANIMATION_EASE } from '../lib/animations';
 
 interface NavbarProps {
   activeSection: string;
@@ -38,7 +39,10 @@ export function Navbar({ activeSection }: NavbarProps) {
   };
 
   return (
-    <header
+    <motion.header
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: ANIMATION_DURATION.normal, ease: ANIMATION_EASE }}
       className={`sticky top-0 z-40 border-b backdrop-blur-md transition-all duration-300 ${
         scrolled
           ? 'border-[var(--border-card)] bg-[var(--bg-header)] shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.45)]'
@@ -81,13 +85,19 @@ export function Navbar({ activeSection }: NavbarProps) {
                 whileHover={{ y: -1 }}
                 transition={{ duration: 0.15 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400 ${
+                className={`group relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400 ${
                   isActive
                     ? 'text-amber-600 dark:text-yellow-400'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-heading)]'
                 }`}
               >
                 {item.label}
+                {!isActive && (
+                  <span
+                    className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-amber-500/70 dark:bg-yellow-400/70 transition-transform duration-200 ease-out group-hover:scale-x-100"
+                    aria-hidden="true"
+                  />
+                )}
                 {isActive && (
                   <motion.span
                     layoutId="navbar-active-indicator"
@@ -112,11 +122,31 @@ export function Navbar({ activeSection }: NavbarProps) {
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-card)] bg-[var(--bg-surface)] text-amber-600 dark:text-yellow-400 shadow-xs dark:shadow-none transition-all duration-150 hover:border-amber-500/60 dark:hover:border-yellow-400/60 hover:bg-amber-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
           >
-            {isDark ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              {isDark ? (
+                <motion.span
+                  key="sun"
+                  initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
+                  transition={{ duration: 0.25, ease: ANIMATION_EASE }}
+                  className="inline-flex items-center justify-center"
+                >
+                  <Sun className="h-4 w-4" aria-hidden="true" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="moon"
+                  initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
+                  transition={{ duration: 0.25, ease: ANIMATION_EASE }}
+                  className="inline-flex items-center justify-center"
+                >
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                </motion.span>
+              )}
+            </AnimatePresence>
           </motion.button>
 
           <motion.a
@@ -185,6 +215,6 @@ export function Navbar({ activeSection }: NavbarProps) {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

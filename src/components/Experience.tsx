@@ -1,6 +1,8 @@
 import { Briefcase } from 'lucide-react';
 import { motion } from 'motion/react';
 import { EXPERIENCE_ITEMS } from '../data/portfolioData';
+import { fadeUp, staggerContainer, VIEWPORT_CONFIG } from '../lib/animations';
+import { AnimatedText } from './AnimatedText';
 
 export function Experience() {
   return (
@@ -10,28 +12,34 @@ export function Experience() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
           className="max-w-2xl"
         >
           <p className="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-yellow-400">
             Internship Experience
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-heading)] sm:text-4xl">
-            Hands-on industry development
-          </h2>
+          <AnimatedText
+            as="h2"
+            mode="words"
+            text="Hands-on industry development"
+            className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-heading)] sm:text-4xl"
+          />
         </motion.div>
 
-        <div className="mt-10 space-y-6">
-          {EXPERIENCE_ITEMS.map((item, idx) => (
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
+          className="mt-10 space-y-6"
+        >
+          {EXPERIENCE_ITEMS.map((item) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              variants={fadeUp}
               whileHover={{ y: -3, transition: { duration: 0.2 } }}
               className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-6 shadow-xs dark:shadow-none transition-all duration-200 hover:border-amber-500/60 dark:hover:border-yellow-400/60 hover:shadow-[0_8px_30px_rgba(245,158,11,0.12)] dark:hover:shadow-[0_8px_30px_rgba(250,204,21,0.1)] sm:p-8"
             >
@@ -73,7 +81,7 @@ export function Experience() {
               </div>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

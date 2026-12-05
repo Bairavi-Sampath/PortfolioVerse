@@ -1,6 +1,8 @@
 import { Award, Code2, Github, Linkedin, Mail, Terminal } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PORTFOLIO_CONFIG } from '../config/portfolioConfig';
+import { fadeUp } from '../lib/animations';
+import { Reveal } from './Reveal';
 
 export function Footer() {
   const { social } = PORTFOLIO_CONFIG;
@@ -12,14 +14,8 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <motion.footer
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-30px' }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className="border-t border-[var(--border-section)] bg-[var(--bg-primary)] py-10"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-[var(--border-section)] bg-[var(--bg-primary)] py-10">
+      <Reveal variants={fadeUp} className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-display text-lg font-bold tracking-tight text-[var(--text-heading)]">BAIRAVI S</p>
@@ -124,7 +120,7 @@ export function Footer() {
           <p>&copy; {currentYear} Bairavi S. All rights reserved.</p>
           <p>{social.location}</p>
         </div>
-      </div>
-    </motion.footer>
+      </Reveal>
+    </footer>
   );
 }

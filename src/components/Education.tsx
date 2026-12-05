@@ -1,6 +1,14 @@
 import { GraduationCap } from 'lucide-react';
 import { motion } from 'motion/react';
 import { EDUCATION_ITEMS } from '../data/portfolioData';
+import {
+  ANIMATION_DURATION,
+  ANIMATION_EASE,
+  fadeUp,
+  staggerContainer,
+  VIEWPORT_CONFIG,
+} from '../lib/animations';
+import { AnimatedText } from './AnimatedText';
 
 export function Education() {
   return (
@@ -10,18 +18,21 @@ export function Education() {
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
           className="max-w-2xl"
         >
           <p className="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-yellow-400">
             Academic Background
           </p>
-          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text-heading)] sm:text-3xl lg:text-4xl">
-            Education timeline
-          </h2>
+          <AnimatedText
+            as="h2"
+            mode="words"
+            text="Education timeline"
+            className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text-heading)] sm:text-3xl lg:text-4xl"
+          />
         </motion.div>
 
         <div className="relative mt-8 sm:mt-10">
@@ -29,28 +40,35 @@ export function Education() {
           <motion.div
             initial={{ scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            viewport={VIEWPORT_CONFIG}
+            transition={{ duration: ANIMATION_DURATION.slow, ease: ANIMATION_EASE }}
             className="origin-top absolute top-4 bottom-4 left-3.5 w-px bg-[var(--border-card)] sm:left-4"
             aria-hidden="true"
           />
 
-          <ol className="space-y-3.5 sm:space-y-4">
+          <motion.ol
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
+            className="space-y-3.5 sm:space-y-4"
+          >
             {EDUCATION_ITEMS.map((edu, index) => (
               <motion.li
                 key={edu.id}
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: 0.4, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                variants={fadeUp}
                 className="relative pl-9 sm:pl-11"
               >
                 {/* Timeline node */}
                 <motion.span
                   initial={{ scale: 0.5, opacity: 0 }}
                   whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true, margin: '-30px' }}
-                  transition={{ duration: 0.3, delay: index * 0.08 + 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  viewport={VIEWPORT_CONFIG}
+                  transition={{
+                    duration: ANIMATION_DURATION.fast,
+                    delay: index * 0.08 + 0.1,
+                    ease: ANIMATION_EASE,
+                  }}
                   className={`absolute top-4 left-1.5 flex h-4 w-4 items-center justify-center rounded-full border bg-[var(--bg-primary)] sm:left-2 ${index === 0
                     ? 'border-amber-500 dark:border-yellow-400'
                     : 'border-zinc-400 dark:border-zinc-700'
@@ -103,7 +121,7 @@ export function Education() {
                 </motion.article>
               </motion.li>
             ))}
-          </ol>
+          </motion.ol>
         </div>
       </div>
     </section>

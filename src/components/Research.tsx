@@ -1,6 +1,8 @@
 import { BookOpen } from 'lucide-react';
 import { motion } from 'motion/react';
 import { RESEARCH_HIGHLIGHT } from '../data/portfolioData';
+import { fadeUp, staggerContainer, VIEWPORT_CONFIG } from '../lib/animations';
+import { AnimatedText } from './AnimatedText';
 import { CertificationsSection } from './CertificationsSection';
 
 export function Research() {
@@ -11,29 +13,29 @@ export function Research() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
         >
-          <p className="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-yellow-400">
-            Research &amp; Achievements
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-heading)] sm:text-4xl">
-            Peer-reviewed research &amp; technical credentials
-          </h2>
-        </motion.div>
+          <motion.div variants={fadeUp} className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-yellow-400">
+              Research &amp; Achievements
+            </p>
+            <AnimatedText
+              as="h2"
+              mode="words"
+              text="Peer-reviewed research & technical credentials"
+              className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-heading)] sm:text-4xl"
+            />
+          </motion.div>
 
-        {/* Highlighted Springer Research Achievement */}
-        <motion.article
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          whileHover={{ y: -3, transition: { duration: 0.2 } }}
-          className="mt-10 rounded-2xl border border-amber-500/50 dark:border-yellow-400/50 bg-[var(--bg-surface)] p-6 shadow-sm dark:shadow-lg transition-all duration-200 hover:border-amber-500/80 dark:hover:border-yellow-400/80 hover:shadow-[0_8px_30px_rgba(245,158,11,0.14)] dark:hover:shadow-[0_8px_30px_rgba(250,204,21,0.12)] sm:p-8"
-        >
+          {/* Highlighted Springer Research Achievement */}
+          <motion.article
+            variants={fadeUp}
+            whileHover={{ y: -3, transition: { duration: 0.2 } }}
+            className="mt-10 rounded-2xl border border-amber-500/50 dark:border-yellow-400/50 bg-[var(--bg-surface)] p-6 shadow-sm dark:shadow-lg transition-all duration-200 hover:border-amber-500/80 dark:hover:border-yellow-400/80 hover:shadow-[0_8px_30px_rgba(245,158,11,0.14)] dark:hover:shadow-[0_8px_30px_rgba(250,204,21,0.12)] sm:p-8"
+          >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2.5 text-xs">
@@ -78,8 +80,9 @@ export function Research() {
                 </div>
               </dl>
             </div>
-          </div>
-        </motion.article>
+            </div>
+          </motion.article>
+        </motion.div>
 
         {/* Certifications Section with Single-Row Automatic Horizontal Scrolling Carousel */}
         <CertificationsSection />

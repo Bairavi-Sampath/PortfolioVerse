@@ -2,6 +2,8 @@ import { Award, Eye, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { CERTIFICATIONS, type CertificateCategory, type CertificationItem } from '../data/portfolioData';
+import { fadeUp, VIEWPORT_CONFIG } from '../lib/animations';
+import { AnimatedText } from './AnimatedText';
 import { CertificateModal } from './CertificateModal';
 
 type FilterCategory = 'All' | CertificateCategory;
@@ -73,10 +75,10 @@ export function CertificationsSection() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_CONFIG}
       className="mt-14"
     >
       {/* Section Header */}
@@ -86,9 +88,12 @@ export function CertificationsSection() {
             <Award className="h-4 w-4" aria-hidden="true" />
             <span>Verified Credentials</span>
           </div>
-          <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text-heading)] sm:text-3xl">
-            Certifications &amp; Professional Badges
-          </h3>
+          <AnimatedText
+            as="h3"
+            mode="words"
+            text="Certifications & Professional Badges"
+            className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text-heading)] sm:text-3xl"
+          />
           <p className="mt-1.5 text-sm text-[var(--text-muted)]">
             Verified credentials across technical courses, participations, and research.
           </p>

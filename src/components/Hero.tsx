@@ -2,7 +2,10 @@ import { ArrowRight, Award, Code2, Eye, Github, Linkedin, Mail, Terminal } from 
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { PORTFOLIO_CONFIG } from '../config/portfolioConfig';
+import { ANIMATION_EASE, fadeUp, staggerContainer } from '../lib/animations';
+import { AnimatedText } from './AnimatedText';
 import { ResumeModal } from './ResumeModal';
+import { Typewriter } from './Typewriter';
 
 export function Hero() {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -70,30 +73,40 @@ export function Hero() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-10">
           {/* Left Typographic Column */}
-          <div className="lg:col-span-6 xl:col-span-7">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-6 xl:col-span-7"
+          >
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+              variants={fadeUp}
               className="text-base font-medium text-[var(--text-secondary)] sm:text-lg"
             >
               Hello, I&apos;m <span className="font-semibold text-amber-600 dark:text-yellow-400">BAIRAVI S</span>
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-4 font-display text-4xl font-bold uppercase leading-[1.08] tracking-tight text-[var(--text-heading)] sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]"
+              variants={fadeUp}
+              className="mt-4 font-display text-4xl font-bold uppercase leading-[1.08] tracking-tight text-[var(--text-heading)] sm:text-5xl lg:text-[2.75rem] xl:text-[3.1rem]"
             >
-              AI/ML ENGINEER &amp;
-              <span className="mt-1 block text-amber-500 dark:text-yellow-400">FULL STACK DEVELOPER</span>
+              <span className="relative inline-block">
+                <AnimatedText as="span" mode="words" text="AI/ML ENGINEER &" />
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.55, delay: 0.35, ease: ANIMATION_EASE }}
+                  className="pointer-events-none absolute left-0 bottom-0 h-[3px] w-full origin-left rounded-full bg-amber-500/80 dark:bg-yellow-400/80"
+                />
+              </span>
+              <span className="mt-1 block text-amber-500 dark:text-yellow-400">
+                <Typewriter texts={['FULL STACK DEVELOPER']} loop={false} />
+              </span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              variants={fadeUp}
               className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
             >
               I&apos;m an AI and Machine Learning student passionate about building intelligent systems
@@ -104,9 +117,7 @@ export function Hero() {
 
             {/* Primary Pill CTA Row matching reference */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
+              variants={fadeUp}
               className="mt-8 flex flex-wrap items-center gap-4"
             >
               <motion.button
@@ -134,9 +145,7 @@ export function Hero() {
 
             {/* Social / Connect Icon Row */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
+              variants={fadeUp}
               className="mt-9"
             >
               <p className="text-xs font-medium tracking-wide text-[var(--text-muted)]">Connect :</p>
@@ -228,7 +237,7 @@ export function Hero() {
                 )}
               </div>
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Right Portrait Area with Subtle Gentle Float */}
           <motion.div

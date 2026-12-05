@@ -23,6 +23,8 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/portfolioData';
+import { fadeUp, staggerContainer, VIEWPORT_CONFIG } from '../lib/animations';
+import { AnimatedText } from './AnimatedText';
 import { ProjectDiagram } from './ProjectDiagram';
 import { ProjectModal } from './ProjectModal';
 
@@ -119,19 +121,22 @@ export function Projects() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
           className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         >
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400">
               PROJECTS
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-heading)] sm:text-4xl lg:text-5xl">
-              My Projects
-            </h2>
+            <AnimatedText
+              as="h2"
+              mode="words"
+              text="My Projects"
+              className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-heading)] sm:text-4xl lg:text-5xl"
+            />
             <p className="mt-3 text-base text-[var(--text-muted)] sm:text-lg">
               Innovative solutions, creative ideas and real-world applications.
             </p>
@@ -173,9 +178,17 @@ export function Projects() {
         </motion.div>
 
         {/* Compact Project Cards */}
-        <motion.div layout className="mt-10 space-y-4 sm:space-y-5">
+        <motion.div
+          key={selectedFilter}
+          layout
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
+          className="mt-10 space-y-4 sm:space-y-5"
+        >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, idx) => {
+            {filteredProjects.map((project) => {
               const hasGithubUrl = Boolean(project.githubUrl && project.githubUrl.trim().length > 0);
               const hasLiveUrl = Boolean(project.liveUrl && project.liveUrl.trim().length > 0);
 
@@ -183,13 +196,10 @@ export function Projects() {
                 <motion.article
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  variants={fadeUp}
                   exit={{ opacity: 0, scale: 0.98 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                  transition={{ duration: 0.38, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="group relative overflow-hidden rounded-2xl border border-amber-500/35 dark:border-amber-500/30 bg-[var(--bg-surface)] dark:bg-[#0B0B0E]/95 shadow-[0_4px_20px_rgba(245,158,11,0.08)] dark:shadow-[0_0_20px_rgba(245,158,11,0.08)] transition-all duration-300 hover:border-amber-500/70 dark:hover:border-amber-400/60 hover:shadow-[0_8px_28px_rgba(245,158,11,0.16)] dark:hover:shadow-[0_0_30px_rgba(245,158,11,0.18)]"
+                  whileHover={{ y: -8, transition: { duration: 0.2 } }}
+                  className="group relative overflow-hidden rounded-2xl border border-amber-500/35 dark:border-amber-500/30 bg-[var(--bg-surface)] dark:bg-[#0B0B0E]/95 shadow-[0_4px_20px_rgba(245,158,11,0.08)] dark:shadow-[0_0_20px_rgba(245,158,11,0.08)] transition-all duration-300 hover:border-amber-500/70 dark:hover:border-amber-400/60 hover:shadow-[0_14px_34px_rgba(245,158,11,0.22)] dark:hover:shadow-[0_14px_34px_rgba(245,158,11,0.22)]"
                 >
                 {/* Inner layout: image left, content right */}
                 <div className="flex flex-col sm:flex-row sm:items-stretch">

@@ -16,6 +16,14 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { PORTFOLIO_CONFIG } from '../config/portfolioConfig';
+import {
+  fadeUp,
+  slideInLeft,
+  slideInRight,
+  staggerContainer,
+  VIEWPORT_CONFIG,
+} from '../lib/animations';
+import { AnimatedText } from './AnimatedText';
 
 interface FormValues {
   name: string;
@@ -153,21 +161,24 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-[var(--bg-primary)] py-16 sm:py-20 lg:py-24">
+    <section id="contact" className="overflow-x-hidden bg-[var(--bg-primary)] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            variants={slideInLeft}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
             className="lg:col-span-5"
           >
             <p className="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-yellow-400">Contact</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-heading)] sm:text-4xl">
-              Let&apos;s Build Something Intelligent Together.
-            </h2>
+            <AnimatedText
+              as="h2"
+              mode="words"
+              text="Let's Build Something Intelligent Together."
+              className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-heading)] sm:text-4xl"
+            />
             <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
               I&apos;m always interested in exploring AI/ML opportunities, full-stack development
               projects, research collaborations and innovative ideas.
@@ -294,18 +305,22 @@ export function Contact() {
 
           {/* Right Web3Forms Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            variants={slideInRight}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
             className="lg:col-span-7"
           >
-            <form
+            <motion.form
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT_CONFIG}
               onSubmit={handleSubmit}
               noValidate
               className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-6 shadow-sm dark:shadow-xl transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700/80 sm:p-8"
             >
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <motion.div variants={fadeUp} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className="block text-sm font-medium text-[var(--text-primary)]">
                     Name <span className="text-amber-600 dark:text-yellow-400">*</span>
@@ -354,9 +369,9 @@ export function Contact() {
                     </p>
                   )}
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="mt-5">
+              <motion.div variants={fadeUp} className="mt-5">
                 <label
                   htmlFor="contact-subject"
                   className="block text-sm font-medium text-[var(--text-primary)]"
@@ -380,9 +395,9 @@ export function Contact() {
                     {errors.subject}
                   </p>
                 )}
-              </div>
+              </motion.div>
 
-              <div className="mt-5">
+              <motion.div variants={fadeUp} className="mt-5">
                 <label
                   htmlFor="contact-message"
                   className="block text-sm font-medium text-[var(--text-primary)]"
@@ -406,7 +421,7 @@ export function Contact() {
                     {errors.message}
                   </p>
                 )}
-              </div>
+              </motion.div>
 
               <AnimatePresence mode="wait">
                 {status === 'success' && (
@@ -450,7 +465,7 @@ export function Contact() {
                 )}
               </AnimatePresence>
 
-              <div className="mt-6 flex items-center justify-end">
+              <motion.div variants={fadeUp} className="mt-6 flex items-center justify-end">
                 <motion.button
                   type="submit"
                   whileHover={{ scale: 1.025 }}
@@ -470,8 +485,8 @@ export function Contact() {
                     </>
                   )}
                 </motion.button>
-              </div>
-            </form>
+              </motion.div>
+            </motion.form>
           </motion.div>
         </div>
       </div>
