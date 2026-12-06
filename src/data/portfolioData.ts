@@ -410,14 +410,14 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
 ];
 
 export const RESEARCH_HIGHLIGHT = {
-  badge: 'Springer-Published Research',
+  badge: 'Springer-Accepted Research',
   title: "CICPS'26 Research Paper — Springer LNNS",
   venue: 'International Conference on Computational Intelligence & Cyber-Physical Systems (CICPS’26)',
   publication: 'Springer Lecture Notes in Networks and Systems (LNNS)',
-  indexing: 'Scopus-indexed publication',
+  indexing: 'Accepted · Publication forthcoming (Scopus-indexed series)',
   date: 'January 2026',
   summary:
-    "Research paper presented at CICPS'26 and accepted for publication in Springer Lecture Notes in Networks and Systems (LNNS), a Scopus-indexed series.",
+    "Research paper presented at CICPS'26 and formally accepted for upcoming publication in Springer Lecture Notes in Networks and Systems (LNNS), a Scopus-indexed series.",
 };
 
 export const CERTIFICATIONS: CertificationItem[] = [

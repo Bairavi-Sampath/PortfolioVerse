@@ -177,7 +177,6 @@ export function VoiceAssistant() {
   }, [assistantState, isListening, errorMessage]);
 
   const handleOpen = useCallback(() => {
-    const isFirstOpen = !hasOpenedOnce;
     isClosedRef.current = false;
     isProcessingRef.current = false;
     magX.set(0);
@@ -189,7 +188,7 @@ export function VoiceAssistant() {
     setErrorMessage(null);
     setIsOpen(true);
 
-    if (isFirstOpen && isSynthesisSupported) {
+    if (isSynthesisSupported) {
       setAssistantState('speaking');
       speak(VOICE_MESSAGES.greeting, () => {
         if (!isClosedRef.current) {
@@ -199,7 +198,7 @@ export function VoiceAssistant() {
     } else {
       setAssistantState('idle');
     }
-  }, [hasOpenedOnce, isSynthesisSupported, magX, magY, speak]);
+  }, [isSynthesisSupported, magX, magY, speak]);
 
   const handleClose = useCallback(() => {
     isClosedRef.current = true;

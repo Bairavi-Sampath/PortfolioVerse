@@ -44,7 +44,7 @@ export type VoiceIntentType =
 
 export const VOICE_MESSAGES = {
   greeting:
-    "Hello! I'm Doraemi. I'm here to help you explore Bairavi's portfolio. What would you like to know?",
+    "Hi! I'm Doraemi, your personal AI assistant. It's lovely to meet you! How can I help you explore Bairavi's portfolio today?",
   voicePreview:
     "Hello! I'm Doraemi, your personal AI portfolio assistant. How can I help you today?",
   permissionNote:
